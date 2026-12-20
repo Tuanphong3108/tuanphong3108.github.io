@@ -47,7 +47,7 @@
             --md-sys-color-outline-variant: rgba(202, 196, 208, 0.16);
 
             /* Expressive Shape Tokens */
-            --md-sys-shape-corner-full: 9999px;
+            --md-sys-shape-corner-full: 48px;
             --md-sys-shape-corner-extra-large: 36px;
             --md-sys-shape-corner-large: 28px;
             --md-sys-shape-corner-medium: 20px;
@@ -125,7 +125,7 @@
             font-weight: 700;
             backdrop-filter: blur(18px);
             transition: transform 0.38s var(--md-sys-motion-spring-fast-spatial),
-                        border-radius 0.28s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.28s var(--md-sys-motion-spring-fast-effects),
                         background-color 0.2s var(--md-sys-motion-spring-fast-effects),
                         border-color 0.2s ease;
         }
@@ -209,13 +209,14 @@
             align-items: center;
             gap: 6px;
             transition: transform 0.38s var(--md-sys-motion-spring-fast-spatial),
-                        border-radius 0.28s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.28s var(--md-sys-motion-spring-fast-effects),
                         background-color 0.22s var(--md-sys-motion-spring-fast-effects),
                         color 0.22s var(--md-sys-motion-spring-fast-effects);
         }
 
         .filter-chip .material-symbols-outlined {
             font-size: 17px;
+            color: inherit;
         }
 
         .filter-chip:hover {
@@ -262,7 +263,7 @@
             align-items: center;
             transition:
                 transform 0.48s var(--md-sys-motion-spring-default-spatial),
-                border-radius 0.4s var(--md-sys-motion-spring-fast-spatial),
+                border-radius 0.32s var(--md-sys-motion-spring-fast-effects),
                 background-color 0.25s var(--md-sys-motion-spring-fast-effects),
                 border-color 0.25s var(--md-sys-motion-spring-fast-effects),
                 box-shadow 0.3s var(--md-sys-motion-spring-default-effects);
@@ -306,7 +307,7 @@
             border-radius: 28px;
             margin-bottom: 16px;
             transition: transform 0.48s var(--md-sys-motion-spring-fast-spatial),
-                        border-radius 0.38s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.32s var(--md-sys-motion-spring-fast-effects),
                         background-color 0.25s var(--md-sys-motion-spring-fast-effects);
         }
 
@@ -505,7 +506,7 @@
             border: none;
             cursor: pointer;
             transition: transform 0.35s var(--md-sys-motion-spring-fast-spatial),
-                        border-radius 0.25s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.25s var(--md-sys-motion-spring-fast-effects),
                         background 0.2s ease,
                         color 0.2s ease;
             display: inline-flex;
