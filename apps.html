@@ -1217,8 +1217,12 @@
             if (isEmbedInNewTab) {
                 const appNewtab = document.getElementById('app-newtab');
                 const appAbout = document.getElementById('app-about');
+                const backHomeLink = document.getElementById('backHomeLink');
+                const headerTopRow = document.querySelector('.header-top-row');
                 if (appNewtab) appNewtab.style.display = 'none';
                 if (appAbout) appAbout.style.display = 'none';
+                if (backHomeLink) backHomeLink.style.display = 'none';
+                if (headerTopRow) headerTopRow.style.justifyContent = 'flex-end';
 
                 document.querySelectorAll('a').forEach(link => {
                     link.setAttribute('target', '_blank');
