@@ -146,6 +146,23 @@
             color: var(--md-sys-color-primary);
         }
 
+        .back-pill.open-new-tab {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border-color: transparent;
+        }
+
+        .back-pill.open-new-tab:hover {
+            background: #EADDFF;
+            border-color: transparent;
+            transform: scale(1.03);
+            box-shadow: 0 6px 18px rgba(208, 188, 255, 0.25);
+        }
+
+        .back-pill.open-new-tab .material-symbols-outlined {
+            color: inherit;
+        }
+
         .count-pill {
             display: inline-flex;
             align-items: center;
@@ -672,11 +689,7 @@
         <md-linear-progress id="spamProgressBar" value="0"></md-linear-progress>
     </div>
 
-    <!-- Nút mở trong tab mới (Chỉ hiện khi is_embed=true và is_embed_in_newtab!=true) -->
-    <button class="md3-btn md3-btn-filled" id="btnOpenNewTab" style="position: fixed; top: 20px; right: 20px; z-index: 100; display: none; gap: 8px;">
-        <span class="material-symbols-outlined" style="font-size: 20px; color: inherit;">open_in_new</span>
-        Mở trong tab mới
-    </button>
+    <!-- Nút mở trong tab mới sẽ thay trực tiếp vị trí nút Trang chủ khi ở chế độ embed / iframe -->
 
     <canvas id="bgCanvas"></canvas>
 
@@ -1192,8 +1205,14 @@
 
             // --- LOGIC KIỂM TRA EMBED MODE ---
             const urlParams = new URLSearchParams(window.location.search);
-            const isEmbed = urlParams.get('is_embed') === 'true';
             const isEmbedInNewTab = urlParams.get('is_embed_in_newtab') === 'true';
+            let isInIframe = false;
+            try {
+                isInIframe = window.self !== window.top;
+            } catch (e) {
+                isInIframe = true;
+            }
+            const isEmbed = urlParams.get('is_embed') === 'true' || isInIframe;
 
             if (isEmbedInNewTab) {
                 const appNewtab = document.getElementById('app-newtab');
@@ -1203,18 +1222,23 @@
 
                 document.querySelectorAll('a').forEach(link => {
                     link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener');
                 });
-            } else if (isEmbed) {
+            }
+
+            if (isEmbed && !isEmbedInNewTab) {
                 document.querySelectorAll('a').forEach(link => {
                     link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener');
                 });
 
-                const btnOpenNewTab = document.getElementById('btnOpenNewTab');
-                if (btnOpenNewTab) {
-                    btnOpenNewTab.style.display = 'inline-flex';
-                    btnOpenNewTab.addEventListener('click', () => {
-                        window.open('https://tuanphong3108.github.io/apps.html', '_blank');
-                    });
+                const backHomeLink = document.getElementById('backHomeLink');
+                if (backHomeLink) {
+                    backHomeLink.href = 'https://tuanphong3108.github.io/apps.html';
+                    backHomeLink.setAttribute('target', '_blank');
+                    backHomeLink.setAttribute('rel', 'noopener');
+                    backHomeLink.classList.add('open-new-tab');
+                    backHomeLink.innerHTML = '<span class="material-symbols-outlined">open_in_new</span>Mở trong tab mới';
                 }
             }
 
