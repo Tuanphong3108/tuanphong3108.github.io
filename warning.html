@@ -4,18 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cảnh báo nội dung AI</title>
-    <!-- Google Sans Flex & Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..1000&display=swap" rel="stylesheet">
+    <!-- Google Sans Flex (Variable) & Material Symbols Outlined -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,wdth,ROND@6..144,300..900,25..151,0..100&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
     <style>
+        /* ===== Material 3 Expressive Tokens (khớp nền dialog #211F26) ===== */
         :root {
-            /* Force Dark Mode Palette - MD3 */
-            --md-sys-color-surface: #1D1B20;
-            --md-sys-color-on-surface: #E6E1E5;
+            --md-sys-color-surface: #211F26;
+            --md-sys-color-surface-container-high: #2B2930;
+            --md-sys-color-on-surface: #E6E0E9;
+            --md-sys-color-on-surface-variant: #CAC4D0;
             --md-sys-color-primary: #D0BCFF;
             --md-sys-color-on-primary: #381E72;
-            --md-sys-color-error: #F2B8B5;
-            --md-sys-color-outline: #938F99;
+            --md-sys-color-secondary-container: #4A4458;
+            --md-sys-color-on-secondary-container: #E8DEF8;
+            --md-sys-color-error: #FFB4AB;
+            --md-sys-color-error-container: rgba(140, 29, 24, 0.45);
+            --md-sys-color-outline-variant: rgba(202, 196, 208, 0.16);
+            --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.48, 0.62, 1);
+            --md-sys-motion-spring-fast-effects: cubic-bezier(0.2, 0, 0, 1);
         }
 
         * {
@@ -23,6 +32,10 @@
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--md-sys-color-surface);
         }
 
         body {
@@ -35,37 +48,57 @@
             justify-content: center;
             min-height: 100vh;
             text-align: center;
-            padding: 24px;
+            padding: 24px 20px;
+        }
+
+        .warning-icon-wrap {
+            width: 88px;
+            height: 88px;
+            border-radius: 30px;
+            background: var(--md-sys-color-error-container);
+            border: 1px solid rgba(255, 180, 171, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: transform 0.45s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.35s var(--md-sys-motion-spring-fast-spatial);
+        }
+
+        .warning-icon-wrap:hover {
+            transform: scale(1.08) rotate(-4deg);
+            border-radius: 9999px;
         }
 
         .warning-icon {
-            font-size: 80px;
+            font-size: 48px;
             color: var(--md-sys-color-error);
-            margin-bottom: 24px;
-            font-variation-settings: 'FILL' 0;
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'opsz' 48;
         }
 
         h1 {
-            font-size: 32px;
-            font-weight: 800;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 850;
+            margin-bottom: 14px;
+            letter-spacing: -0.8px;
+            font-variation-settings: 'ROND' 100, 'wdth' 112;
+            color: var(--md-sys-color-on-surface);
         }
 
         .content {
-            font-size: 18px;
-            max-width: 600px;
+            font-size: 16px;
+            max-width: 580px;
             line-height: 1.6;
-            opacity: 0.9;
+            color: var(--md-sys-color-on-surface-variant);
         }
 
         .contact-info {
-            margin-top: 40px;
+            margin-top: 32px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
             width: 100%;
-            max-width: 360px;
+            max-width: 380px;
         }
 
         .btn {
@@ -75,36 +108,57 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            padding: 18px;
+            padding: 15px 20px;
             background-color: var(--md-sys-color-primary);
             color: var(--md-sys-color-on-primary);
             text-decoration: none;
-            border-radius: 100px;
+            border-radius: 9999px;
             font-weight: 700;
-            font-size: 16px;
-            transition: transform 0.1s, opacity 0.2s;
+            font-size: 15px;
+            transition: transform 0.38s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.28s var(--md-sys-motion-spring-fast-spatial),
+                        background-color 0.2s var(--md-sys-motion-spring-fast-effects),
+                        box-shadow 0.25s ease;
+        }
+
+        .btn.tonal {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .btn:hover {
+            transform: scale(1.025);
+            background-color: #EADDFF;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .btn.tonal:hover {
+            background-color: #5B546B;
         }
 
         .btn:active {
-            transform: scale(0.97);
+            transform: scale(0.95);
+            border-radius: 16px;
         }
 
         .btn .material-symbols-outlined {
-            font-size: 24px;
-            transition: font-variation-settings 0.2s;
+            font-size: 22px;
+            font-variation-settings: 'FILL' 0, 'wght' 450;
+            transition: font-variation-settings 0.22s var(--md-sys-motion-spring-fast-effects);
         }
 
         .btn:hover .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1;
+            font-variation-settings: 'FILL' 1, 'wght' 500;
         }
 
         /* Ripple Effect */
         .ripple {
             position: absolute;
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.38);
             border-radius: 50%;
             transform: scale(0);
-            animation: ripple-animation 0.5s linear;
+            animation: ripple-animation 0.55s var(--md-sys-motion-spring-fast-effects);
             pointer-events: none;
         }
 
@@ -116,19 +170,22 @@
         }
 
         .footer {
-            margin-top: 48px;
-            opacity: 0.5;
+            margin-top: 32px;
+            color: var(--md-sys-color-on-surface-variant);
+            opacity: 0.65;
             font-style: italic;
-            font-size: 14px;
+            font-size: 13px;
         }
     </style>
 </head>
 <body>
 
-    <span class="material-symbols-outlined warning-icon">report</span>
-    
+    <div class="warning-icon-wrap">
+        <span class="material-symbols-outlined warning-icon">report</span>
+    </div>
+
     <h1>Đây là nội dung do AI tạo ra</h1>
-    
+
     <div class="content">
         Tất cả những nội dung này là do Google Gemini (gemini.google.com) tạo ra, nếu có vấn đề gì hãy liên hệ qua SMS/Zalo 0971834211, Facebook "Dương Tuấn Phong" hoặc phongvn406@gmail.com
     </div>
@@ -139,15 +196,15 @@
             <span class="material-symbols-outlined">chat</span>
             SMS / Zalo: 0971834211
         </a>
-        
+
         <!-- Facebook -->
-        <a href="https://www.facebook.com/tuanphong3108/" target="_blank" class="btn" onclick="createRipple(event)">
+        <a href="https://www.facebook.com/tuanphong3108/" target="_blank" class="btn tonal" onclick="createRipple(event)">
             <span class="material-symbols-outlined">account_circle</span>
             Facebook: Dương Tuấn Phong
         </a>
 
         <!-- Email -->
-        <a href="mailto:phongvn406@gmail.com" target="_blank" class="btn" onclick="createRipple(event)">
+        <a href="mailto:phongvn406@gmail.com" target="_blank" class="btn tonal" onclick="createRipple(event)">
             <span class="material-symbols-outlined">mail</span>
             Email: phongvn406@gmail.com
         </a>
