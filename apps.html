@@ -4,34 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phong's Gallery</title>
-    
-    <!-- Material Symbols Outline -->
+
+    <!-- Material Symbols Outlined -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    
-    <!-- Google Sans Flex -->
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Google Sans Flex (Variable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght,wdth,ROND@6..144,300..900,25..151,0..100&display=swap" rel="stylesheet">
 
     <!-- Material Web Components -->
     <script type="module" src="https://esm.run/@material/web/all.js"></script>
-    
+
     <style>
         /* Minecraft Font */
         @font-face {
             font-family: 'Minecraft';
             src: url('https://tuanphong3108.github.io/google-sans-do-not-access/minecraft.ttf') format('truetype');
-            font-weight: normal; 
+            font-weight: normal;
             font-style: normal;
         }
 
+        /* ===== Material 3 Expressive Design Tokens ===== */
         :root {
             --md-sys-color-primary: #D0BCFF;
             --md-sys-color-on-primary: #381E72;
             --md-sys-color-primary-container: #4F378B;
-            --md-sys-color-surface: #1C1B1F;
-            --md-sys-color-on-surface: #E6E1E5;
-            --md-sys-color-surface-variant: #49454F;
+            --md-sys-color-on-primary-container: #EADDFF;
+            --md-sys-color-secondary: #CCC2DC;
+            --md-sys-color-secondary-container: #4A4458;
+            --md-sys-color-on-secondary-container: #E8DEF8;
+            --md-sys-color-tertiary: #EFB8C8;
+            --md-sys-color-tertiary-container: #633B48;
+            --md-sys-color-on-tertiary-container: #FFD8E4;
+            --md-sys-color-surface: #141218;
+            --md-sys-color-surface-container-low: rgba(29, 27, 32, 0.7);
+            --md-sys-color-surface-container: rgba(33, 31, 38, 0.72);
+            --md-sys-color-surface-container-high: rgba(43, 41, 48, 0.85);
+            --md-sys-color-on-surface: #E6E0E9;
+            --md-sys-color-on-surface-variant: #CAC4D0;
             --md-sys-color-outline: #938F99;
-            --glass-bg: rgba(28, 27, 31, 0.65);
+            --md-sys-color-outline-variant: rgba(202, 196, 208, 0.16);
+
+            /* Expressive Shape Tokens */
+            --md-sys-shape-corner-full: 9999px;
+            --md-sys-shape-corner-extra-large: 36px;
+            --md-sys-shape-corner-large: 28px;
+            --md-sys-shape-corner-medium: 20px;
+
+            /* Expressive Motion Physics */
+            --md-sys-motion-spring-fast-spatial: cubic-bezier(0.38, 1.48, 0.62, 1);
+            --md-sys-motion-spring-default-spatial: cubic-bezier(0.34, 1.38, 0.56, 1);
+            --md-sys-motion-spring-fast-effects: cubic-bezier(0.2, 0, 0, 1);
+            --md-sys-motion-spring-default-effects: cubic-bezier(0.3, 0, 0.2, 1);
         }
 
         * {
@@ -41,10 +66,10 @@
 
         body {
             font-family: 'Google Sans Flex', sans-serif;
-            background-color: #050505;
+            background-color: var(--md-sys-color-surface);
             color: var(--md-sys-color-on-surface);
             margin: 0;
-            padding: 40px 20px;
+            padding: 36px 20px 64px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -52,7 +77,7 @@
             overflow-x: hidden;
         }
 
-        /* Canvas Layer */
+        /* Canvas Layer — Morphing Expressive Shapes */
         #bgCanvas {
             position: fixed;
             top: 0;
@@ -60,95 +85,264 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            background:
+                radial-gradient(ellipse 75% 50% at 15% 5%, rgba(79, 55, 139, 0.36), transparent 60%),
+                radial-gradient(ellipse 65% 45% at 88% 90%, rgba(99, 59, 72, 0.28), transparent 55%),
+                #100E14;
+        }
+
+        /* ===== Expressive Header ===== */
+        .gallery-header {
+            width: 100%;
+            max-width: 1160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            z-index: 2;
+        }
+
+        .header-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-surface-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            color: var(--md-sys-color-on-surface);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            backdrop-filter: blur(18px);
+            transition: transform 0.38s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.28s var(--md-sys-motion-spring-fast-spatial),
+                        background-color 0.2s var(--md-sys-motion-spring-fast-effects),
+                        border-color 0.2s ease;
+        }
+
+        .back-pill:hover {
+            background: var(--md-sys-color-surface-container-high);
+            border-color: var(--md-sys-color-primary);
+            transform: translateX(-3px) scale(1.02);
+        }
+
+        .back-pill:active {
+            transform: scale(0.95);
+            border-radius: 14px;
+        }
+
+        .back-pill .material-symbols-outlined {
+            font-size: 18px;
+            color: var(--md-sys-color-primary);
+        }
+
+        .count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
         }
 
         h1 {
-            font-family: 'Minecraft', sans-serif;
-            font-size: clamp(1.5rem, 5vw, 2.5rem);
-            margin-bottom: 40px;
-            color: var(--md-sys-color-primary);
+            font-family: 'Google Sans Flex', sans-serif;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 850;
+            margin: 6px 0 0;
+            letter-spacing: -1.8px;
+            font-variation-settings: 'wdth' 118, 'ROND' 100;
+            background: linear-gradient(125deg, #FFFFFF 20%, var(--md-sys-color-primary) 68%, var(--md-sys-color-tertiary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-align: center;
-            letter-spacing: 2px;
-            text-shadow: 0 4px 12px rgba(208, 188, 255, 0.3);
-            z-index: 1;
+            line-height: 1.05;
         }
 
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin: 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Expressive Button Group / Filter Chips */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 6px;
+            padding: 6px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: var(--md-sys-color-surface-container-low);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .filter-chip {
+            border: none;
+            cursor: pointer;
+            font-family: 'Google Sans Flex', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 9px 18px;
+            border-radius: var(--md-sys-shape-corner-full);
+            background: transparent;
+            color: var(--md-sys-color-on-surface-variant);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.38s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.28s var(--md-sys-motion-spring-fast-spatial),
+                        background-color 0.22s var(--md-sys-motion-spring-fast-effects),
+                        color 0.22s var(--md-sys-motion-spring-fast-effects);
+        }
+
+        .filter-chip .material-symbols-outlined {
+            font-size: 17px;
+        }
+
+        .filter-chip:hover {
+            background: rgba(208, 188, 255, 0.12);
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .filter-chip.active {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border-radius: 16px;
+        }
+
+        .filter-chip.active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 500;
+        }
+
+        .filter-chip:active {
+            transform: scale(0.93);
+        }
+
+        /* ===== Apps Grid ===== */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+            gap: 18px;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1160px;
             z-index: 1;
         }
 
-        /* MD3 Card - Glassmorphism */
+        /* M3 Expressive Card with Shape Morph */
         .card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 32px;
-            padding: 24px;
+            background: var(--md-sys-color-surface-container);
+            backdrop-filter: blur(22px) saturate(135%);
+            -webkit-backdrop-filter: blur(22px) saturate(135%);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            padding: 24px 22px;
             text-decoration: none;
             color: inherit;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition:
+                transform 0.48s var(--md-sys-motion-spring-default-spatial),
+                border-radius 0.4s var(--md-sys-motion-spring-fast-spatial),
+                background-color 0.25s var(--md-sys-motion-spring-fast-effects),
+                border-color 0.25s var(--md-sys-motion-spring-fast-effects),
+                box-shadow 0.3s var(--md-sys-motion-spring-default-effects);
             position: relative;
             overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card.hidden-by-filter {
+            display: none;
         }
 
         .card:hover {
-            transform: translateY(-12px) scale(1.03);
-            background: rgba(208, 188, 255, 0.1);
-            border-color: var(--md-sys-color-primary);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(-8px) scale(1.025);
+            border-radius: 26px;
+            background: var(--md-sys-color-surface-container-high);
+            border-color: rgba(208, 188, 255, 0.6);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(208, 188, 255, 0.28);
+        }
+
+        .card:active {
+            transform: scale(0.955);
+            border-radius: 20px;
+        }
+
+        /* Featured accent tint for dual-platform / flagship Android apps */
+        .card.featured {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(208, 188, 255, 0.16), transparent 65%),
+                var(--md-sys-color-surface-container);
+            border-color: rgba(208, 188, 255, 0.28);
         }
 
         .icon-wrapper {
-            width: 88px;
-            height: 88px;
+            width: 84px;
+            height: 84px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--md-sys-color-surface-variant);
-            border-radius: 24px;
+            background: var(--md-sys-color-secondary-container);
+            border-radius: 28px;
             margin-bottom: 16px;
-            transition: transform 0.4s ease, background 0.3s ease;
+            transition: transform 0.48s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.38s var(--md-sys-motion-spring-fast-spatial),
+                        background-color 0.25s var(--md-sys-motion-spring-fast-effects);
         }
 
         .card:hover .icon-wrapper {
-            transform: rotate(-5deg) scale(1.1);
+            transform: rotate(-6deg) scale(1.1);
+            border-radius: var(--md-sys-shape-corner-full);
             background: var(--md-sys-color-primary-container);
         }
 
         .material-symbols-outlined {
-            font-size: 48px;
+            font-size: 44px;
             color: var(--md-sys-color-primary);
-            font-variation-settings: 'FILL' 0, 'wght' 400;
-            transition: font-variation-settings 0.3s ease;
+            font-variation-settings: 'FILL' 0, 'wght' 420, 'GRAD' 0, 'opsz' 40;
+            transition: font-variation-settings 0.25s var(--md-sys-motion-spring-fast-effects),
+                        color 0.25s ease;
         }
 
         .card:hover .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1;
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 40;
+            color: var(--md-sys-color-on-primary-container);
         }
 
         .icon-wrapper img {
             width: 64px;
             height: 64px;
-            border-radius: 12px;
+            border-radius: 16px;
             object-fit: contain;
         }
 
         .project-name {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: 1.16rem;
+            font-weight: 800;
             text-align: center;
-            margin-bottom: 12px;
-            font-variation-settings: 'ROND' 100, 'wdth' 125;
+            margin-bottom: 4px;
+            letter-spacing: -0.2px;
+            font-variation-settings: 'ROND' 100, 'wdth' 112;
             color: var(--md-sys-color-on-surface);
         }
 
@@ -157,6 +351,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 6px;
+            width: 100%;
         }
 
         .version-text {
@@ -165,33 +360,53 @@
             font-size: 11px;
             color: var(--md-sys-color-outline);
             margin-bottom: 10px;
-            font-weight: 500;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            word-break: break-word;
         }
 
         .status-tag {
-            font-family: 'Minecraft', sans-serif;
-            font-size: 8px;
-            padding: 4px 8px;
-            border-radius: 8px;
+            font-family: 'Google Sans Flex', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: var(--md-sys-shape-corner-full);
             text-transform: uppercase;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            line-height: 1.2;
         }
 
-        .status-tag.pwa { background: #2E7D32; color: #E8F5E9; }
-        .status-tag.stop-update { background: #C62828; color: #E8F5E9; }
-        .status-tag.lang-vietnamese { background: #C62828; color: #FFEBEE; }
+        .status-tag.pwa { background: #1B5E20; color: #C8E6C9; }
+        .status-tag.android { background: #2E6B30; color: #DCFCE7; border-color: rgba(134, 239, 172, 0.35); }
+        .status-tag.stop-update { background: #8C1D18; color: #FFDAD6; }
+        .status-tag.lang-vietnamese { background: #9B2226; color: #FFEBEE; }
         .status-tag.lang-english { background: #1565C0; color: #E3F2FD; }
+        .status-tag.lang-japanese { background: #AD1457; color: #FCE4EC; }
+        .status-tag.lang-chinese { background: #BF360C; color: #FBE9E7; }
+        .status-tag.lang-korean { background: #283593; color: #E8EAF6; }
         .status-tag.stupid { background: #6A1B9A; color: #F3E5F5; }
-        .status-tag.alpha { background: #EF6C00; color: #FFF3E0; }
+        .status-tag.alpha { background: #E65100; color: #FFF3E0; }
         .status-tag.md1 { background: #45494F; color: #E6E1E5; }
         .status-tag.legacy { background: #5D4037; color: #D7CCC8; }
-        .status-tag.file-handler { background: #00796B; color: #B2DFDB; }
+        .status-tag.file-handler { background: #00695C; color: #B2DFDB; }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 14px 48px; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+            .card { padding: 18px 14px; border-radius: 26px; }
+            .icon-wrapper { width: 68px; height: 68px; border-radius: 22px; }
+            .material-symbols-outlined { font-size: 36px; }
+            .project-name { font-size: 1rem; }
+            .filter-bar { border-radius: 24px; }
+            .filter-chip { padding: 7px 12px; font-size: 12px; }
+        }
     </style>
 
-    <!-- CSS BỔ SUNG CHO WARNING DIALOG (MD3 Expressive) -->
+    <!-- CSS CHO WARNING DIALOG (MD3 Expressive) -->
     <style>
         .dialog-overlay {
             position: fixed;
@@ -199,37 +414,38 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.56);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: center;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.28s var(--md-sys-motion-spring-fast-effects), visibility 0.28s ease;
         }
-        
+
         .dialog-overlay.show {
             opacity: 1;
             visibility: visible;
         }
 
         .md3-dialog {
-            background: var(--md-sys-color-surface);
-            border-radius: 28px;
-            padding: 24px;
+            background: #211F26;
+            border-radius: 32px;
+            padding: 26px;
             width: 95%;
             max-width: 840px;
-            box-shadow: 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12), 0 11px 15px -7px rgba(0, 0, 0, 0.2);
-            transform: scale(0.85) translateY(20px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            transform: scale(0.86) translateY(20px);
             opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.44s var(--md-sys-motion-spring-default-spatial),
+                        opacity 0.28s var(--md-sys-motion-spring-fast-effects);
             display: flex;
             flex-direction: column;
             gap: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--md-sys-color-outline-variant);
             max-height: 90vh;
         }
 
@@ -243,14 +459,14 @@
             align-items: center;
             gap: 12px;
             color: var(--md-sys-color-on-surface);
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.45rem;
+            font-weight: 800;
             flex-shrink: 0;
         }
 
         .md3-dialog-header .material-symbols-outlined {
             color: #FFB4AB;
-            font-size: 32px;
+            font-size: 30px;
             font-variation-settings: 'FILL' 1;
         }
 
@@ -262,9 +478,9 @@
         .md3-dialog-content iframe {
             width: 100%;
             height: 60vh;
-            min-height: 400px;
+            min-height: 380px;
             border: none;
-            border-radius: 16px;
+            border-radius: 20px;
             background: #111;
             display: block;
         }
@@ -273,7 +489,7 @@
             display: flex;
             justify-content: flex-end;
             gap: 8px;
-            margin-top: 8px;
+            margin-top: 6px;
             flex-shrink: 0;
         }
 
@@ -281,21 +497,25 @@
             position: relative;
             overflow: hidden;
             font-family: 'Google Sans Flex', sans-serif;
-            font-weight: 500;
+            font-weight: 700;
             font-size: 0.875rem;
             letter-spacing: 0.1px;
-            padding: 10px 24px;
-            border-radius: 100px;
+            padding: 11px 24px;
+            border-radius: var(--md-sys-shape-corner-full);
             border: none;
             cursor: pointer;
-            transition: background 0.2s, color 0.2s, transform 0.1s;
+            transition: transform 0.35s var(--md-sys-motion-spring-fast-spatial),
+                        border-radius 0.25s var(--md-sys-motion-spring-fast-spatial),
+                        background 0.2s ease,
+                        color 0.2s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
         .md3-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.95);
+            border-radius: 14px;
         }
 
         .md3-btn-text {
@@ -304,7 +524,7 @@
         }
 
         .md3-btn-text:hover {
-            background: rgba(208, 188, 255, 0.08);
+            background: rgba(208, 188, 255, 0.1);
         }
 
         .md3-btn-filled {
@@ -313,16 +533,16 @@
         }
 
         .md3-btn-filled:hover {
-            background: #e2d1ff;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            background: #EADDFF;
+            box-shadow: 0 4px 12px rgba(208, 188, 255, 0.28);
         }
 
         .ripple {
             position: absolute;
             border-radius: 50%;
             transform: scale(0);
-            animation: ripple-anim 0.6s linear;
-            background-color: rgba(255, 255, 255, 0.4);
+            animation: ripple-anim 0.6s var(--md-sys-motion-spring-default-effects);
+            background-color: rgba(255, 255, 255, 0.38);
             pointer-events: none;
         }
 
@@ -348,7 +568,7 @@
             width: min(300px, 88vw);
             z-index: 10000;
             opacity: 0;
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            transition: opacity 0.25s ease, transform 0.32s var(--md-sys-motion-spring-fast-spatial);
             pointer-events: none;
             display: flex;
             flex-direction: column;
@@ -370,7 +590,7 @@
         .spam-key {
             width: 46px;
             height: 46px;
-            border-radius: 14px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -378,41 +598,41 @@
             font-size: 18px;
             letter-spacing: 1px;
             color: var(--md-sys-color-on-surface);
-            background: var(--md-sys-color-surface-variant);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--md-sys-color-surface-container-high);
+            border: 1px solid var(--md-sys-color-outline-variant);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-            transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+            transition: transform 0.12s var(--md-sys-motion-spring-fast-spatial), opacity 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
         }
 
         .spam-key.pressed {
-            transform: scale(0.72);
-            opacity: 0.4;
-            background: rgba(255, 255, 255, 0.04);
+            transform: scale(0.76);
+            opacity: 0.45;
+            background: rgba(255, 255, 255, 0.06);
             box-shadow: none;
         }
 
         md-linear-progress#spamProgressBar {
             width: 100%;
-            height: 6px;
+            height: 8px;
             --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
-            --md-linear-progress-active-indicator-height: 6px;
-            --md-linear-progress-track-color: rgba(208, 188, 255, 0.15);
-            --md-linear-progress-track-height: 6px;
+            --md-linear-progress-active-indicator-height: 8px;
+            --md-linear-progress-track-color: rgba(208, 188, 255, 0.18);
+            --md-linear-progress-track-height: 8px;
+            --md-linear-progress-track-shape: 999px;
         }
 
         #mcaddonDialog {
-            --md-dialog-container-color: var(--md-sys-color-surface);
+            --md-dialog-container-color: #211F26;
             --md-dialog-headline-color: var(--md-sys-color-on-surface);
             --md-dialog-supporting-text-color: var(--md-sys-color-on-surface);
-            --md-sys-shape-corner-extra-large: 28px;
+            --md-sys-shape-corner-extra-large: 32px;
         }
 
         #mcaddonDialog p {
             margin: 0 0 16px 0;
             font-family: 'Google Sans Flex', sans-serif;
             font-size: 0.9rem;
-            color: var(--md-sys-color-on-surface);
-            opacity: 0.85;
+            color: var(--md-sys-color-on-surface-variant);
         }
 
         #mcaddonPasswordField {
@@ -453,23 +673,49 @@
 
     <!-- Nút mở trong tab mới (Chỉ hiện khi is_embed=true và is_embed_in_newtab!=true) -->
     <button class="md3-btn md3-btn-filled" id="btnOpenNewTab" style="position: fixed; top: 20px; right: 20px; z-index: 100; display: none; gap: 8px;">
-        <span class="material-symbols-outlined" style="font-size: 20px;">open_in_new</span>
+        <span class="material-symbols-outlined" style="font-size: 20px; color: inherit;">open_in_new</span>
         Mở trong tab mới
     </button>
 
     <canvas id="bgCanvas"></canvas>
 
-    <h1>PHONG'S APPS</h1>
+    <header class="gallery-header">
+        <div class="header-top-row">
+            <a href="https://tuanphong3108.github.io/" class="back-pill" id="backHomeLink">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Trang chủ
+            </a>
+            <span class="count-pill" id="appCountPill">24 ứng dụng</span>
+        </div>
+
+        <h1>Phong's Apps</h1>
+        <p class="header-subtitle">Material 3 Expressive &bull; Web PWA, Android &amp; mini games</p>
+
+        <div class="filter-bar" role="tablist" aria-label="Lọc ứng dụng">
+            <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">
+                <span class="material-symbols-outlined">apps</span>Tất cả
+            </button>
+            <button class="filter-chip" data-filter="android" role="tab" aria-selected="false">
+                <span class="material-symbols-outlined">android</span>Android
+            </button>
+            <button class="filter-chip" data-filter="pwa" role="tab" aria-selected="false">
+                <span class="material-symbols-outlined">install_mobile</span>PWA
+            </button>
+            <button class="filter-chip" data-filter="legacy" role="tab" aria-selected="false">
+                <span class="material-symbols-outlined">history</span>Legacy
+            </button>
+        </div>
+    </header>
 
     <div class="grid" id="appGrid">
 
-                <!-- About -->
-        <a href="https://tuanphong3108.github.io/" class="card" id="app-about">
+        <!-- About -->
+        <a href="https://tuanphong3108.github.io/" class="card" id="app-about" data-tags="">
             <div class="icon-wrapper">
-                <img src="https://lh3.googleusercontent.com/a/ACg8ocL7DRSIvKIzipykmCoCfOn8ejcNMP2KjCjcHHasYQG8xacESbHh=s0-c" 
-                     alt="Avatar Về tôi" 
+                <img src="https://lh3.googleusercontent.com/a/ACg8ocL7DRSIvKIzipykmCoCfOn8ejcNMP2KjCjcHHasYQG8xacESbHh=s0-c"
+                     alt="Avatar Về tôi"
                      style="border-radius: 50%; object-fit: cover;"
-                     onerror="this.src='https://tuanphong3108.github.io/md3-loading/Loading_Indicator.gif'; this.style.filter='grayscale(1) brightness(2)'; this.style.borderRadius='12px'">
+                     onerror="this.src='https://tuanphong3108.github.io/md3-loading/Loading_Indicator.gif'; this.style.filter='sepia(1) saturate(1.8) hue-rotate(218deg) brightness(1.18)'; this.style.borderRadius='12px'">
             </div>
             <div class="project-name">Về tôi</div>
             <div class="card-meta">
@@ -477,9 +723,42 @@
                 <span class="status-tag lang-vietnamese">VN</span>
             </div>
         </a>
-        
+
+        <!-- Clock (Android only, NOT PWA, 5 languages: vi, en, ja, zh, ko) -->
+        <a href="https://tuanphong3108.github.io/clock" class="card featured" id="app-clock" data-tags="android">
+            <div class="icon-wrapper">
+                <span class="material-symbols-outlined">alarm</span>
+            </div>
+            <div class="project-name">Clock</div>
+            <div class="card-meta">
+                <div class="version-text">v1.3.49</div>
+                <span class="status-tag android">Android</span>
+                <span class="status-tag lang-vietnamese">VN</span>
+                <span class="status-tag lang-english">EN</span>
+                <span class="status-tag lang-japanese">JA</span>
+                <span class="status-tag lang-chinese">ZH</span>
+                <span class="status-tag lang-korean">KO</span>
+            </div>
+        </a>
+
+        <!-- Media Player (PWA + Android) -->
+        <a href="/music-player" class="card featured" data-tags="pwa android">
+            <div class="icon-wrapper">
+                <span class="material-symbols-outlined">queue_music</span>
+            </div>
+            <div class="project-name">Media Player</div>
+            <div class="card-meta">
+                <div class="version-text">V2026.12.16-build183500</div>
+                <span class="status-tag pwa">PWA</span>
+                <span class="status-tag android">Android</span>
+                <span class="status-tag lang-vietnamese">VN</span>
+                <span class="status-tag lang-english">EN</span>
+                <span class="status-tag file-handler">File System Access API</span>
+            </div>
+        </a>
+
         <!-- Newtab -->
-        <a href="/newtab/" class="card" id="app-newtab">
+        <a href="/newtab/" class="card" id="app-newtab" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">tab</span>
             </div>
@@ -491,8 +770,8 @@
             </div>
         </a>
 
-                <!-- Photos -->
-        <a href="/photos/" class="card">
+        <!-- Photos -->
+        <a href="/photos/" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">image</span>
             </div>
@@ -507,7 +786,7 @@
         </a>
 
         <!-- PDF Reader -->
-        <a href="/pdf-reader" class="card">
+        <a href="/pdf-reader" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">picture_as_pdf</span>
             </div>
@@ -521,8 +800,36 @@
             </div>
         </a>
 
-        <!-- Mã hoá-->
-        <a href="/ma-hoa" class="card">
+        <!-- Camera App -->
+        <a href="/camera" class="card" data-tags="pwa">
+            <div class="icon-wrapper">
+                <span class="material-symbols-outlined">photo_camera</span>
+            </div>
+            <div class="project-name">Camera App</div>
+            <div class="card-meta">
+                <div class="version-text">v2026.11.19-build073624</div>
+                <span class="status-tag pwa">PWA</span>
+                <span class="status-tag lang-vietnamese">VN</span>
+                <span class="status-tag lang-english">EN</span>
+            </div>
+        </a>
+
+        <!-- Notepad -->
+        <a href="/notepad" class="card" data-tags="pwa">
+            <div class="icon-wrapper">
+                <span class="material-symbols-outlined">edit_note</span>
+            </div>
+            <div class="project-name">Notepad</div>
+            <div class="card-meta">
+                <div class="version-text">v2026.10.26</div>
+                <span class="status-tag pwa">PWA</span>
+                <span class="status-tag lang-vietnamese">VN</span>
+                <span class="status-tag file-handler">File System Access API</span>
+            </div>
+        </a>
+
+        <!-- Mã hoá -->
+        <a href="/ma-hoa" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">lock</span>
             </div>
@@ -532,9 +839,9 @@
                 <span class="status-tag lang-vietnamese">VN</span>
             </div>
         </a>
-        
-        <!-- Bảng tuần hoàn-->
-        <a href="/bang-tuan-hoan" class="card">
+
+        <!-- Bảng tuần hoàn -->
+        <a href="/bang-tuan-hoan" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">grid_3x3</span>
             </div>
@@ -545,23 +852,8 @@
             </div>
         </a>
 
-        <!-- Media Player -->
-        <a href="/music-player" class="card">
-            <div class="icon-wrapper">
-                <span class="material-symbols-outlined">queue_music</span>
-            </div>
-            <div class="project-name">Media Player</div>
-            <div class="card-meta">
-                <div class="version-text">v2026.11.19-build070009</div>
-                <span class="status-tag pwa">PWA</span>
-                <span class="status-tag lang-vietnamese">VN</span>
-                <span class="status-tag lang-english">EN</span>
-                <span class="status-tag file-handler">File System Access API</span>
-            </div>
-        </a>
-
         <!-- Music Player MD1 -->
-        <a href="/music-player/index_md1.html" class="card">
+        <a href="/music-player/index_md1.html" class="card" data-tags="pwa legacy">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">history</span>
             </div>
@@ -577,22 +869,8 @@
             </div>
         </a>
 
-        <!-- Notepad -->
-        <a href="/notepad" class="card">
-            <div class="icon-wrapper">
-                <span class="material-symbols-outlined">edit_note</span>
-            </div>
-            <div class="project-name">Notepad</div>
-            <div class="card-meta">
-                <div class="version-text">v2026.10.26</div>
-                <span class="status-tag pwa">PWA</span>
-                <span class="status-tag lang-vietnamese">VN</span>
-                <span class="status-tag file-handler">File System Access API</span>
-            </div>
-        </a>
-
         <!-- Notepad MD1 -->
-        <a href="/notepad/index_md1.html" class="card">
+        <a href="/notepad/index_md1.html" class="card" data-tags="pwa legacy">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">history_edu</span>
             </div>
@@ -602,14 +880,14 @@
                 <span class="status-tag legacy">LEGACY</span>
                 <span class="status-tag md1">MD1</span>
                 <span class="status-tag pwa">PWA</span>
-                 <span class="status-tag stop-update">STOPPED UPDATE</span>
+                <span class="status-tag stop-update">STOPPED UPDATE</span>
                 <span class="status-tag lang-vietnamese">VN</span>
                 <span class="status-tag file-handler">File System Access API</span>
             </div>
         </a>
 
         <!-- Minesweeper -->
-        <a href="/minesweeper" class="card">
+        <a href="/minesweeper" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">bomb</span>
             </div>
@@ -621,7 +899,7 @@
         </a>
 
         <!-- Ludo -->
-        <a href="/game/ludo.html" class="card">
+        <a href="/game/ludo.html" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">casino</span>
             </div>
@@ -631,9 +909,9 @@
                 <span class="status-tag lang-vietnamese">VN</span>
             </div>
         </a>
-        
+
         <!-- Recorder -->
-        <a href="/recorder" class="card">
+        <a href="/recorder" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">mic</span>
             </div>
@@ -646,7 +924,7 @@
         </a>
 
         <!-- Math Quiz -->
-        <a href="/game/math.html" class="card">
+        <a href="/game/math.html" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">quiz</span>
             </div>
@@ -657,9 +935,8 @@
             </div>
         </a>
 
-
         <!-- Chemistry Game -->
-        <a href="/game" class="card">
+        <a href="/game" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">science</span>
             </div>
@@ -673,7 +950,7 @@
         </a>
 
         <!-- Weather App -->
-        <a href="/weather" class="card">
+        <a href="/weather" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">cloudy_snowing</span>
             </div>
@@ -684,22 +961,8 @@
             </div>
         </a>
 
-        <!-- Camera App -->
-        <a href="/camera" class="card">
-            <div class="icon-wrapper">
-                <span class="material-symbols-outlined">photo_camera</span>
-            </div>
-            <div class="project-name">Camera App</div>
-            <div class="card-meta">
-                <div class="version-text">v2026.11.19-build073624</div>
-                <span class="status-tag pwa">PWA</span>
-                <span class="status-tag lang-vietnamese">VN</span>
-                <span class="status-tag lang-english">EN</span>
-            </div>
-        </a>
-
-                <!-- Pro QR -->
-        <a href="/pro-qr" class="card">
+        <!-- Pro QR -->
+        <a href="/pro-qr" class="card" data-tags="">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">qr_code_scanner</span>
             </div>
@@ -710,13 +973,12 @@
             </div>
         </a>
 
-
         <!-- The Chosen One -->
-        <a href="/game/the_chosen_one.html" class="card">
+        <a href="/game/the_chosen_one.html" class="card" data-tags="">
             <div class="icon-wrapper">
-                <img src="https://tuanphong3108.github.io/newtab/The_Chosen_One.png" 
-                     alt="Icon" 
-                     onerror="this.src='https://tuanphong3108.github.io/md3-loading/Loading_Indicator.gif'; this.style.filter='grayscale(1) brightness(2)'">
+                <img src="https://tuanphong3108.github.io/newtab/The_Chosen_One.png"
+                     alt="Icon"
+                     onerror="this.src='https://tuanphong3108.github.io/md3-loading/Loading_Indicator.gif'; this.style.filter='sepia(1) saturate(1.8) hue-rotate(218deg) brightness(1.18)'">
             </div>
             <div class="project-name">The Chosen One</div>
             <div class="card-meta">
@@ -727,7 +989,7 @@
         </a>
 
         <!-- Mouse Challenge -->
-        <a href="/mouse-game" class="card">
+        <a href="/mouse-game" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">mouse</span>
             </div>
@@ -740,7 +1002,7 @@
         </a>
 
         <!-- Math Solver -->
-        <a href="/math-solver" class="card">
+        <a href="/math-solver" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">calculate</span>
             </div>
@@ -754,7 +1016,7 @@
         </a>
 
         <!-- Solitaire -->
-        <a href="https://tuanphong3108.github.io/solitaire/" class="card">
+        <a href="https://tuanphong3108.github.io/solitaire/" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">style</span>
             </div>
@@ -766,9 +1028,8 @@
             </div>
         </a>
 
-
         <!-- Black Board -->
-        <a href="https://tuanphong3108.github.io/black-board/" class="card">
+        <a href="https://tuanphong3108.github.io/black-board/" class="card" data-tags="pwa">
             <div class="icon-wrapper">
                 <span class="material-symbols-outlined">school</span>
             </div>
@@ -780,7 +1041,6 @@
             </div>
         </a>
     </div>
-
 
     <!-- EASTER EGG: DIALOG YÊU CẦU NHẬP MẬT KHẨU (Material Web Component) -->
     <md-dialog id="mcaddonDialog">
@@ -818,14 +1078,13 @@
         </div>
     </div>
 
-
     <script>
-        // BACKGROUND ANIMATION
+        // EXPRESSIVE BACKGROUND ANIMATION (Rounded squares, pills & circles)
         const canvas = document.getElementById('bgCanvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        const particleCount = 45;
-        const colors = ['#D0BCFF', '#34a853', '#4285f4', '#ea4335', '#fbbc05'];
+        const particleCount = 36;
+        const colors = ['#D0BCFF', '#EFB8C8', '#4F378B', '#CCC2DC', '#80CBC4'];
 
         function init() {
             canvas.width = window.innerWidth;
@@ -839,18 +1098,20 @@
         class Particle {
             constructor() { this.reset(); }
             reset() {
-                this.size = Math.random() * 35 + 15;
+                this.size = Math.random() * 44 + 18;
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
+                this.vx = (Math.random() - 0.5) * 0.32;
+                this.vy = (Math.random() - 0.5) * 0.32;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.alpha = Math.random() * 0.15 + 0.05;
+                this.alpha = Math.random() * 0.1 + 0.04;
                 this.rotation = Math.random() * Math.PI * 2;
-                this.rotationSpeed = (Math.random() - 0.5) * 0.008;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.006;
+                this.shape = Math.floor(Math.random() * 3); // 0: circle, 1: squircle, 2: pill
             }
             update() {
-                this.x += this.vx; this.y += this.vy;
+                this.x += this.vx;
+                this.y += this.vy;
                 this.rotation += this.rotationSpeed;
                 if (this.x < -this.size) this.x = canvas.width + this.size;
                 if (this.x > canvas.width + this.size) this.x = -this.size;
@@ -863,10 +1124,19 @@
                 ctx.rotate(this.rotation);
                 ctx.globalAlpha = this.alpha;
                 ctx.fillStyle = this.color;
-                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
-                ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                ctx.strokeStyle = 'rgba(255,255,255,0.22)';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                const s = this.size;
+                ctx.beginPath();
+                if (this.shape === 0) {
+                    ctx.arc(0, 0, s / 2, 0, Math.PI * 2);
+                } else if (this.shape === 1) {
+                    ctx.roundRect(-s / 2, -s / 2, s, s, s * 0.34);
+                } else {
+                    ctx.roundRect(-s * 0.65, -s * 0.3, s * 1.3, s * 0.6, s * 0.3);
+                }
+                ctx.fill();
+                ctx.stroke();
                 ctx.restore();
             }
         }
@@ -878,47 +1148,76 @@
         }
 
         window.addEventListener('resize', init);
-        
+
+        // ===== FILTER CHIPS (Working Category Filter) =====
+        (function () {
+            const chips = document.querySelectorAll('.filter-chip');
+            const cards = document.querySelectorAll('#appGrid .card');
+            const countPill = document.getElementById('appCountPill');
+
+            function updateCount() {
+                let visible = 0;
+                cards.forEach(c => {
+                    if (c.style.display !== 'none' && !c.classList.contains('hidden-by-filter')) visible++;
+                });
+                if (countPill) countPill.textContent = `${visible} ứng dụng`;
+            }
+
+            chips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chips.forEach(c => {
+                        c.classList.remove('active');
+                        c.setAttribute('aria-selected', 'false');
+                    });
+                    chip.classList.add('active');
+                    chip.setAttribute('aria-selected', 'true');
+
+                    const filter = chip.dataset.filter;
+                    cards.forEach(card => {
+                        const tags = (card.dataset.tags || '').split(/\s+/).filter(Boolean);
+                        const match = filter === 'all' || tags.includes(filter);
+                        card.classList.toggle('hidden-by-filter', !match);
+                    });
+                    updateCount();
+                });
+            });
+
+            window.__updateAppCount = updateCount;
+        })();
+
         window.onload = () => {
             init();
             animate();
-            
+
             // --- LOGIC KIỂM TRA EMBED MODE ---
             const urlParams = new URLSearchParams(window.location.search);
             const isEmbed = urlParams.get('is_embed') === 'true';
             const isEmbedInNewTab = urlParams.get('is_embed_in_newtab') === 'true';
 
-            // Ưu tiên kiểm tra is_embed_in_newtab trước
             if (isEmbedInNewTab) {
-                // Ẩn app Newtab và Về tôi
                 const appNewtab = document.getElementById('app-newtab');
                 const appAbout = document.getElementById('app-about');
-                if(appNewtab) appNewtab.style.display = 'none';
-                if(appAbout) appAbout.style.display = 'none';
+                if (appNewtab) appNewtab.style.display = 'none';
+                if (appAbout) appAbout.style.display = 'none';
 
-                // Áp dụng thuộc tính is_embed (mở link ở tab mới)
                 document.querySelectorAll('a').forEach(link => {
                     link.setAttribute('target', '_blank');
                 });
-                console.log("Embed in Newtab mode detected: App 'Newtab' and 'Về tôi' are hidden. Links open in new tab.");
-            } 
-            // Nếu chỉ có is_embed bình thường
-            else if (isEmbed) {
-                // Áp dụng mở link tab mới
+            } else if (isEmbed) {
                 document.querySelectorAll('a').forEach(link => {
                     link.setAttribute('target', '_blank');
                 });
-                
-                // Hiện nút "Mở trong tab mới" và set sự kiện click
+
                 const btnOpenNewTab = document.getElementById('btnOpenNewTab');
-                if(btnOpenNewTab) {
+                if (btnOpenNewTab) {
                     btnOpenNewTab.style.display = 'inline-flex';
                     btnOpenNewTab.addEventListener('click', () => {
                         window.open('https://tuanphong3108.github.io/apps.html', '_blank');
                     });
                 }
-                console.log("Normal Embed mode detected: Show 'Mở trong tab mới' button. Links open in new tab.");
             }
+
+            if (typeof window.__updateAppCount === 'function') window.__updateAppCount();
 
             // DIALOG WARNING
             const warningDialog = document.getElementById('myWarningDialog');
@@ -934,11 +1233,10 @@
         document.querySelectorAll('.md3-btn').forEach(btn => {
             btn.addEventListener('mousedown', function(e) {
                 const rect = this.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
                 const ripple = document.createElement('span');
                 ripple.classList.add('ripple');
-                ripple.style.left = `${x}px`; ripple.style.top = `${y}px`;
+                ripple.style.left = `${e.clientX - rect.left}px`;
+                ripple.style.top = `${e.clientY - rect.top}px`;
                 this.appendChild(ripple);
                 setTimeout(() => { ripple.remove(); }, 600);
             });
@@ -948,7 +1246,7 @@
         const closeWarning = () => {
             const warningDialog = document.getElementById('myWarningDialog');
             warningDialog.classList.remove('show');
-            setTimeout(() => { warningDialog.style.display = 'none'; }, 300);
+            setTimeout(() => { warningDialog.style.display = 'none'; }, 280);
         };
 
         document.getElementById('btnDontShowAgain').addEventListener('click', () => {
@@ -962,10 +1260,10 @@
         // EASTER EGG: SPAM XEN KẼ A -> D -> A -> D... -> PROGRESS BAR -> DIALOG
         // =====================================================================
         (function () {
-            const MAX_GAP_MS = 400;            // khoảng cách tối đa giữa 2 lần nhấn để combo không bị reset
-            const THRESHOLD = 20;              // số lần nhấn xen kẽ cần để làm đầy thanh progress
-            const PRESS_FLASH_MS = 140;        // thời gian phím "bé và tối đi" khi vừa bấm
-            const IDLE_RESET_MS = 700;         // nếu ngừng bấm quá lâu -> reset combo
+            const MAX_GAP_MS = 400;
+            const THRESHOLD = 20;
+            const PRESS_FLASH_MS = 140;
+            const IDLE_RESET_MS = 700;
 
             const DOWNLOAD_URL = "https://tuanphong3108.github.io/workspace_saver/Echoes%20of%20Multiplayer%20(Vi%E1%BB%87t%20H%C3%B3a%20version).mcaddon";
             const CORRECT_PASSWORD = "echoes_of_multiplayer";
@@ -1044,7 +1342,7 @@
                 } else {
                     passwordError.style.display = 'block';
                     passwordError.classList.remove('shake');
-                    void passwordError.offsetWidth; // reflow để restart animation
+                    void passwordError.offsetWidth;
                     passwordError.classList.add('shake');
                     passwordField.value = '';
                     passwordField.focus();
@@ -1052,7 +1350,6 @@
             }
 
             document.addEventListener('keydown', (e) => {
-                // Không theo dõi khi người dùng đang gõ trong ô nhập liệu hoặc dialog đang mở
                 const tag = (e.target && e.target.tagName || '').toLowerCase();
                 if (tag === 'input' || tag === 'textarea' || mcaddonDialog.open) return;
 
@@ -1066,7 +1363,6 @@
                 if (isAlternating) {
                     comboCount++;
                 } else {
-                    // Bấm trùng phím liên tiếp, hoặc cách quãng quá lâu -> bắt đầu lại combo từ phím này
                     comboCount = 1;
                 }
 
